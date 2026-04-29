@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rinjani | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0a0a0a; --text: #ffffff; --accent: #a0a0a0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+        
+        /* Navigasi */
+        nav { position: fixed; top: 0; width: 100%; padding: 25px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10,10,10,0.8); backdrop-filter: blur(10px); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 2px; }
+        .hamburger { cursor: pointer; z-index: 1100; }
+        .hamburger div { width: 25px; height: 2px; background: #fff; margin: 6px; transition: 0.4s; }
+        
+        /* Menu Overlay */
+        .menu { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.5s; z-index: 1050; }
+        .menu.active { right: 0; }
+        .menu a { font-size: 2rem; color: #fff; text-decoration: none; margin: 15px; font-weight: 700; transition: 0.3s; }
+        .menu a:hover { color: var(--accent); letter-spacing: 4px; }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1588666309990-d68f08e3d4a6?q=80&w=1974&auto=format&fit=crop') center/cover; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); margin-bottom: 10px; }
+        .btn { padding: 12px 35px; border: 1px solid #fff; color: #fff; text-decoration: none; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; }
+        .btn:hover { background: #fff; color: #000; }
+
+        /* Animasi Hamburger */
+        .toggle #bar1 { transform: rotate(-45deg) translate(-5px, 6px); }
+        .toggle #bar2 { opacity: 0; }
+        .toggle #bar3 { transform: rotate(45deg) translate(-5px, -6px); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">RINJANI</div>
+        <div class="hamburger" onclick="toggleMenu(this)">
+            <div id="bar1"></div><div id="bar2"></div><div id="bar3"></div>
+        </div>
+    </nav>
+
+    <div class="menu" id="navMenu">
+        <a href="index.html">HOME</a>
+        <a href="materi.html">MATERI</a>
+        <a href="lokasi.html">LOKASI</a>
+        <a href="gallery.html">GALLERY</a>
+    </div>
+
+    <section class="hero">
+        <h1>Gunung Rinjani</h1>
+        <p style="margin-bottom: 30px; color: #ccc;">The Majesty of Lombok Island</p>
+        <a href="materi.html" class="btn">Mulai Penjelajahan</a>
+    </section>
+
+    <script>
+        function toggleMenu(x) {
+            x.classList.toggle("toggle");
+            document.getElementById("navMenu").classList.toggle("active");
+        }
+    </script>
+</body>
+</html>
